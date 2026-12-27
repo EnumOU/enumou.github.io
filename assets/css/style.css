@@ -429,21 +429,6 @@ header {
 @media (max-width: 32rem) {
   .home footer nav { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; }
 }
-.page label { display: block; font-weight: 700; margin-top: 1.25rem; }
-.page select {
-  display: block;
-  width: 100%;
-  margin-top: .375rem;
-  font: inherit;
-  font-weight: 500;
-  background: #041d6499;
-  color: white;
-  color-scheme: dark;
-  border: 1px solid #ffffff80;
-  border-radius: .75rem;
-  padding: .65rem .875rem;
-}
-.page select:focus-visible { outline: 2px solid #aeedff; outline-offset: 3px; }
 .giving { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .giving { margin: 2rem auto; max-width: 41rem; row-gap: 1rem; }
 .giving a:only-child { grid-column: 1 / -1; justify-self: center; }
