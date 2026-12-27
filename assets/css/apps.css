@@ -1,0 +1,355 @@
+.apps {
+  background:
+    linear-gradient(#00164c66, #062f98 18rem, #073caf 60%),
+    url("../../img/blue-hour.webp") center top / 70rem auto no-repeat #062f98;
+}
+
+.apps main {
+  width: min(73rem, 100% - var(--gutter) * 2);
+  padding-block: .75rem 0;
+  line-height: 1.6;
+}
+
+.apps h1 {
+  text-align: center;
+  margin-bottom: .625rem;
+}
+
+.availability {
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: clamp(.75rem, 2.5dvh, 2rem);
+}
+
+.availability a {
+  white-space: nowrap;
+}
+
+.app-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(.875rem, 2.25dvh, 2rem);
+}
+
+.app-list article {
+  --glow: #28b4ff44;
+  display: grid;
+  grid-template-columns: 1fr 33%;
+  align-items: center;
+  gap: clamp(1.25rem, 2.25vw, 2rem);
+  padding: clamp(1rem, 5.5%, 1.75rem);
+  border-radius: 2rem;
+  border: 1px solid #ffffff36;
+  background: radial-gradient(ellipse at 100% 80%, var(--glow), transparent 75%), #061e6080;
+  text-wrap: pretty;
+}
+
+#boop {
+  --glow: #c889ff55;
+}
+
+#bassdrive {
+  --glow: #54debd52;
+}
+
+#vela {
+  --glow: #ffba7252;
+}
+
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.8;
+}
+
+.app-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #aeedff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.app-links button:hover {
+  color: white;
+}
+
+#toccata-install {
+  width: min(28rem, 100% - 2rem);
+  padding: 1.5rem;
+  color: #e2efff;
+  background: #06256e;
+  border: 1px solid #ffffff36;
+  border-radius: 1.5rem;
+}
+
+#toccata-install h2 {
+  margin: 0 2.5rem 1rem 0;
+  font-size: 1.5rem;
+}
+
+.app-icon {
+  display: block;
+  width: clamp(3rem, 32%, 4.5rem);
+  height: auto;
+  border-radius: 22.5%;
+  box-shadow: 0 .5rem 1.5rem #00123e40;
+}
+
+.apps h2 {
+  margin: .875rem 0 .25rem;
+  font-size: 1.75rem;
+}
+
+.platforms {
+  color: #b6e8ff;
+  font-size: .875rem;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.screenshot,
+dialog img {
+  display: block;
+  border-radius: 15% / 6.9%;
+  box-shadow: 0 0 0 4px #090a10, 0 0 0 6px #9ca1b1, 0 1rem 2rem #00103f66;
+}
+
+.screenshot {
+  position: relative;
+  cursor: zoom-in;
+  outline-offset: 10px;
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.screenshot::after {
+  content: "";
+  position: absolute;
+  bottom: -.5rem;
+  right: -.5rem;
+  width: clamp(1.5rem, 3.25dvh, 2rem);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff99;
+  border-radius: 50%;
+  background: #04225f url("../expand.svg") center / 64% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screenshot {
+    transition: transform .2s;
+  }
+
+  .screenshot:is(:hover, :focus-visible) {
+    transform: translateY(-.25rem);
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  border: 0;
+  padding: 0;
+  background: none;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+dialog::backdrop,
+#toccata-install::backdrop {
+  background: #000c30db;
+  cursor: zoom-out;
+}
+
+dialog img {
+  width: min(25rem, 86vw, 39dvh);
+  height: auto;
+}
+
+dialog button,
+#toccata-install button {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: white;
+  background: #031855;
+  font: 1.75rem/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+#toccata-install button {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+}
+
+/* On a phone in landscape the enlarged screen needs room to scroll. */
+@media (max-height: 36rem) {
+  dialog {
+    max-height: 100dvh;
+    overflow: auto;
+    padding: 2rem;
+  }
+
+  dialog img {
+    width: min(65vw, 20rem);
+  }
+}
+
+@media (width > 42rem) {
+  .app-list article > div {
+    align-self: start;
+  }
+}
+
+@media (min-width: 55rem) {
+  .apps {
+    background:
+      linear-gradient(#00164c66, #051f6877 40%, #02237799 71%, #01227211 90%, #000a37aa),
+      url("../../img/blue-hour.webp") center bottom / cover no-repeat #062f98;
+  }
+
+  .apps header {
+    padding-top: clamp(.25rem, 3dvh - .875rem, 1.25rem);
+  }
+
+  .apps main {
+    padding-top: 0;
+  }
+
+  .apps h1 {
+    font-size: clamp(2rem, 5dvh, 3.25rem);
+    margin-bottom: .25rem;
+  }
+
+  /* Scale the phone previews with the height available for two rows. */
+  .app-list article {
+    grid-template-columns: 1fr clamp(4.25rem, 18dvh - 3.5rem, min(32%, 10rem));
+    padding: clamp(1.125rem, 3dvh, 2.25rem) clamp(1.25rem, 2.5vw, 2.25rem);
+    -webkit-backdrop-filter: blur(1rem);
+    backdrop-filter: blur(1rem);
+  }
+
+  .app-list article > div {
+    padding-top: clamp(0rem, 12dvh - 6rem, 2.5rem);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .app-icon {
+    width: clamp(3rem, min(7.5dvh, 6vw), 5rem);
+  }
+
+  .apps h2 {
+    margin: 0;
+    font-size: clamp(1.625rem, min(3.75dvh, 3vw), 2.25rem);
+  }
+
+  .apps article p {
+    grid-column: 1 / -1;
+    margin-top: clamp(.375rem, 1.25dvh, 1rem);
+  }
+
+  .apps footer {
+    padding-block: clamp(1rem, 4dvh, 4rem) clamp(.625rem, 2dvh, 1.5rem);
+    background: none;
+  }
+}
+
+@media (min-width: 55rem) and (max-height: 44rem) {
+  .apps main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .apps h1,
+  .availability {
+    margin-bottom: 0;
+  }
+
+  .availability {
+    text-align: right;
+  }
+
+  .app-list {
+    grid-column: 1 / -1;
+  }
+
+  .app-list article {
+    padding-block: 1rem;
+  }
+
+  .apps article p {
+    margin-top: .375rem;
+  }
+
+  .apps footer {
+    padding-top: 1rem;
+  }
+}
+
+@media (width < 68rem) {
+  .app-list article {
+    padding-inline: 1rem;
+    gap: 1rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+  }
+
+  .platforms {
+    font-size: .8125rem;
+  }
+}
+
+@media (42rem < width < 55rem) {
+  .apps footer {
+    padding-top: 10vw;
+  }
+}
+
+@media (width < 55rem) {
+  .apps p + p {
+    margin-top: .75rem;
+  }
+
+  .screenshot {
+    box-shadow: 0 0 0 3px #090a10, 0 0 0 4px #9ca1b1, 0 1rem 2rem #00103f66;
+  }
+
+  .screenshot::after {
+    width: 1.5rem;
+  }
+}
+
+@media (max-width: 42rem) {
+  .availability {
+    font-size: .875rem;
+  }
+
+  .app-list {
+    max-width: 32rem;
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+  }
+}

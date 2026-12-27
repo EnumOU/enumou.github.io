@@ -1,0 +1,419 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --gutter: clamp(1.25rem, 3.2vw, 4rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: 500 1rem/1.6 Manrope, system-ui, sans-serif;
+  color: #fff;
+  background: #062f98;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+h1, p, ul {
+  margin: 0;
+}
+
+.home {
+  position: relative;
+  isolation: isolate;
+}
+
+.landscape,
+.landscape::after {
+  position: absolute;
+  inset: 0;
+}
+
+.landscape {
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* Anchor the lake to the bottom and keep the moon and cabin in frame. */
+.landscape img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  min-width: 150svh;
+  min-height: min(46vw, 130svh);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .landscape img {
+    min-width: 84svh;
+    min-height: 85vw;
+  }
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .landscape img {
+    min-width: 43svh;
+    min-height: 155vw;
+  }
+}
+
+.landscape::after {
+  content: "";
+  background:
+    linear-gradient(rgb(0 13 66 / 30%), rgb(1 25 99 / 12%) 55%, transparent 76%),
+    linear-gradient(transparent 85%, rgb(0 13 55 / 67%));
+}
+
+.intro {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  padding: 3rem 1rem 10vh;
+}
+
+.intro h1 {
+  width: min(74vw, max(17rem, 50vh), 26rem);
+}
+
+.intro h1 img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tagline {
+  margin-top: clamp(1.25rem, 3.25vh, 2rem);
+  font-size: clamp(1rem, 2.65vh, 1.4rem);
+  letter-spacing: .01em;
+  color: #e8f4ff;
+}
+
+.profiles {
+  display: flex;
+  gap: clamp(1rem, 2.4vh, 1.325rem);
+  margin-top: clamp(2rem, 4.6vh, 3rem);
+}
+
+.profiles a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 7.35vh, 4rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 6%);
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.profiles svg {
+  display: block;
+  width: 42%;
+}
+
+.profiles svg:not([fill]) {
+  fill: currentColor;
+}
+
+.profiles .linkedin-icon {
+  width: 36%;
+}
+
+.profiles a::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + .65rem);
+  white-space: nowrap;
+  background: #011d5c;
+  font-size: .8125rem;
+  padding: .25rem .675rem;
+  border-radius: .4rem;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+
+.profiles a:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+  color: #0847c9;
+  background: white;
+  outline-color: white;
+}
+
+.profiles a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+
+header,
+footer,
+nav:not(.profiles) {
+  display: flex;
+  align-items: center;
+  gap: min(4vw, 1.75rem);
+}
+
+footer,
+header {
+  padding-inline: var(--gutter);
+  color: #d3e6ff;
+  font-size: .875rem;
+  justify-content: space-between;
+}
+
+footer {
+  padding-bottom: 1.125rem;
+}
+
+nav:not(.profiles) a {
+  padding-block: .75rem;
+}
+
+nav:not(.profiles) a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  color: #fff;
+}
+
+/* Interior pages */
+.page {
+  background: linear-gradient(#041d64, #073caf 60%) #041d64;
+}
+
+header {
+  padding-top: 1.25rem;
+}
+
+.brand {
+  padding-block: .625rem;
+}
+
+.brand img {
+  display: block;
+  width: clamp(6rem, 16vw, 8rem);
+  height: auto;
+}
+
+.page main {
+  margin: auto;
+  width: min(41rem, 100% - var(--gutter) * 2);
+  padding-block: clamp(3rem, 7vh, 6rem);
+  color: #e2efff;
+  line-height: 1.75;
+}
+
+.page h1,
+.page h2 {
+  letter-spacing: -.035em;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.page h1 {
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  margin-bottom: 1.5rem;
+}
+
+.page h2 {
+  font-size: 1.375rem;
+  margin: 2.25rem 0 .75rem;
+}
+
+.page p + p,
+.email,
+.page ul + p {
+  margin-top: 1rem;
+}
+
+.page ul {
+  padding-left: 1.25rem;
+}
+
+.page li::marker {
+  color: #8bdeff;
+}
+
+.page main a {
+  color: #aeedff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.page main a:hover {
+  color: white;
+}
+
+.updated {
+  font-size: .875rem;
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+.email button {
+  border: 1px solid #ffffff70;
+  border-radius: 2rem;
+  padding: .55rem 1.125rem;
+  color: white;
+  background: #ffffff0f;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.email button:hover {
+  background: #ffffff26;
+}
+
+.page footer {
+  padding-top: clamp(6rem, 18vw, 21rem);
+  padding-bottom: clamp(.625rem, 2vw, 1.875rem);
+  background:
+    linear-gradient(#073caf, transparent 55%, #000e36db),
+    url("../../img/blue-hour.webp") center bottom / 100% min(57vw, 63rem) no-repeat;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .intro {
+    padding-bottom: 3rem;
+  }
+
+  .intro h1 {
+    width: min(73vw, 25rem);
+  }
+
+  .tagline {
+    font-size: clamp(.9375rem, 4.35vw, 1.375rem);
+  }
+
+  .profiles {
+    gap: clamp(.875rem, 4vw, 1.375rem);
+  }
+
+  .profiles a {
+    width: clamp(3rem, 13.5vw, 4rem);
+  }
+}
+
+@media (max-width: 38rem) {
+  header,
+  footer {
+    font-size: .8125rem;
+    padding-inline: 5vw;
+  }
+
+  footer {
+    padding-bottom: .75rem;
+  }
+
+  .profiles a:last-child::after {
+    right: 0;
+  }
+}
+
+@media (max-width: 24rem) {
+  header,
+  .home footer,
+  nav:not(.profiles) {
+    gap: 2.75vw;
+    font-size: .75rem;
+  }
+
+  .brand img {
+    width: 24vw;
+  }
+}
+
+@media (max-height: 32rem) {
+  .intro {
+    padding-block: 1rem 8vh;
+  }
+
+  .intro h1 {
+    width: min(14.5rem, 65vw);
+  }
+
+  .tagline {
+    margin-top: .75rem;
+    font-size: 1rem;
+  }
+
+  .profiles {
+    margin-top: 1.25rem;
+  }
+
+  .profiles a {
+    width: 2.875rem;
+  }
+
+  .home footer {
+    padding-bottom: 0;
+    font-size: .8125rem;
+    background: linear-gradient(transparent, #00113cba);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landscape::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 28%;
+    top: 16%;
+    width: clamp(4rem, 11vw, 11rem);
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(to right, white, transparent);
+    animation: shooting-star 1.4s ease-out .5s both;
+  }
+
+  @keyframes shooting-star {
+    from {
+      opacity: 0;
+      transform: rotate(-24deg) translateX(90%) scaleX(.1);
+    }
+    30% {
+      opacity: .8;
+      transform: rotate(-24deg);
+    }
+    to {
+      opacity: 0;
+      transform: rotate(-24deg) translateX(-140%) scaleX(.1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profiles a,
+  .profiles a::after {
+    transition: none;
+  }
+}

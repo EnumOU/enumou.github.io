@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 168" fill="white">
+  <title>Enum</title>
+  <g transform="scale(1.4)">
+    <path fill-rule="evenodd" d="M45 4Q52 0 59 4L97 26Q104 30 104 38V50L43.33 85V86L0 61V38Q0 30 7 26ZM26 55V75L78 45V25Z"/>
+    <path fill="#8bdeff" d="M0 60L60.67 95 104 70V82Q104 90 97 94L59 116Q52 120 45 116L7 94Q0 90 0 82Z"/>
+  </g>
+  <g transform="translate(194 30)">
+    <path fill-rule="evenodd" d="M55 0C24 0 2 23 2 54c0 31 22 54 55 54 20 0 36-8 46-22L81 73C76 80 67 84 57 84 44 84 34 78 31 65H106C107 60 107 56 107 53 107 23 85 0 55 0ZM30 44C33 31 42 24 55 24C68 24 77 32 79 44Z"/>
+    <path id="n" transform="translate(122)" d="M0 106V2H28V15C34 6 45 0 61 0C84 0 100 16 100 43V106H71V48C71 34 64 27 51 27C38 27 29 36 29 52V106Z"/>
+    <use href="#n" transform="translate(459 108) rotate(180)"/>
+    <path transform="translate(352)" d="M0 106V2H28V15C34 6 45 0 59 0C74 0 85 6 91 17C98 6 111 0 127 0C151 0 166 16 166 42V106H137V48C137 34 131 27 119 27C105 27 97 36 97 51V106H69V48C69 34 62 27 50 27C37 27 29 36 29 51V106Z"/>
+  </g>
+</svg>
