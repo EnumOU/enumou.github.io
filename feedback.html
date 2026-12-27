@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Send feedback — Enum OÜ</title>
+  <meta name="description" content="Share an idea or report a bug privately with Enum." />
+  <meta name="theme-color" content="#062f98" />
+  <link rel="canonical" href="https://enum.ee/feedback.html" />
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="assets/css/style.css?v=feedback1" />
+</head>
+<body class="page">
+  <header>
+    <a class="brand" href="index.html" aria-label="Enum home">
+      <img src="img/enum.svg" alt="Enum" width="712" height="168" />
+    </a>
+    <nav aria-label="Company">
+      <a href="apps.html">Apps</a>
+      <a href="about.html">About</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Send feedback</h1>
+    <p>What could we improve? Your message goes privately to our team. If you need a reply, <a data-help href="support.html">get help</a>.</p>
+    <noscript>Email <a href="mailto:support@enum.ee">support@enum.ee</a> or enable JavaScript to send feedback.</noscript>
+    <form id="feedback" hidden>
+      <fieldset>
+        <div class="pair">
+          <label>App
+            <select id="app">
+              <option value="enum">Enum (general)</option>
+              <option value="bassdrive">Bassdrive</option>
+              <option value="boop">Boop</option>
+              <option value="toccata">Toccata</option>
+              <option value="vela">Vela</option>
+            </select>
+          </label>
+          <label>Category
+            <select id="category">
+              <option value="other">General feedback</option>
+              <option value="idea">Idea</option>
+              <option value="bug">Bug</option>
+            </select>
+          </label>
+        </div>
+        <label>Message
+          <textarea id="message" rows="5" required maxlength="4000" aria-describedby="hint"></textarea>
+        </label>
+        <small id="hint">Leave out passwords, personal conversations and recovery phrases.</small>
+        <label>Reply email (optional)
+          <input id="reply" type="email" autocomplete="email" maxlength="254" />
+        </label>
+        <div class="email">
+          <button type="submit" class="primary">Send feedback</button>
+          <a href="privacy.html#feedback">How we use feedback</a>
+        </div>
+      </fieldset>
+    </form>
+    <p role="status" id="status" tabindex="-1"></p>
+    <div class="email" id="fallback" hidden>
+      <button type="button" id="copy">Copy message</button>
+      <a href="mailto:support@enum.ee?subject=Feedback">Email us</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; <span data-current-year>2026</span> Enum OÜ</span>
+    <span>Reg. 14327242</span>
+  </footer>
+
+  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>

@@ -417,3 +417,53 @@ header {
     transition: none;
   }
 }
+
+/* Support and feedback */
+[hidden] { display: none !important; }
+.home footer nav { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+.home footer span { white-space: nowrap; }
+.home .give { color: white; font-weight: 750; }
+@media (max-width: 54rem) {
+  .home footer { flex-direction: column-reverse; gap: .5rem; }
+}
+@media (max-width: 32rem) {
+  .home footer nav { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; }
+}
+.page fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.page label { display: block; font-weight: 700; margin-top: 1.25rem; }
+.page :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: .375rem;
+  font: inherit;
+  font-weight: 500;
+  background: #041d6499;
+  color: white;
+  color-scheme: dark;
+  border: 1px solid #ffffff80;
+  border-radius: .75rem;
+  padding: .65rem .875rem;
+}
+.page textarea { resize: vertical; }
+.page :is(input, select, textarea):focus-visible { outline: 2px solid #aeedff; outline-offset: 3px; }
+.pair, .giving { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.giving { margin: 2rem auto; max-width: 41rem; row-gap: 1rem; }
+.giving a:only-child { grid-column: 1 / -1; justify-self: center; }
+.page .giving a, .page button.primary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 750;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: .8rem 1.25rem;
+  border-radius: 2rem;
+  color: #042472;
+  background: white;
+}
+.page .giving a:hover, .page button.primary:hover { color: #042472; background: #aeedff; }
+.page .giving a:focus-visible, .page button.primary:focus-visible { outline-color: white; }
+.page #status:not(:empty) { margin-top: 1.5rem; font-weight: 700; }
+@media (max-width: 36rem) {
+  .pair, .giving { grid-template-columns: minmax(0, 1fr); }
+}
