@@ -3,6 +3,8 @@ const selected = new URLSearchParams(location.search).get("app");
 if ([...app.options].some(option => option.value === selected)) app.value = selected;
 function updateLinks() {
   const subject = app.value === "enum" ? "Support" : app.selectedOptions[0].text + " — Support";
+  const icon = document.querySelector("#app-icon");
+  if (icon) icon.src = app.value === "enum" ? "img/logo.png" : `img/apps/${app.value}.webp`;
   const contact = document.querySelector("#contact a");
   if (contact) contact.href = "mailto:support@enum.ee?subject=" + encodeURIComponent(subject);
   for (const link of document.querySelectorAll("[data-help], [data-feedback]")) {
@@ -18,9 +20,19 @@ if (form) {
   const fallback = document.querySelector("#fallback");
   const message = document.querySelector("#message");
   const fields = form.querySelector("fieldset");
-  const button = form.querySelector("[type=submit]");
+  const button = form.querySelector("[type=submit] span");
+  const prompts = {
+    other: message.placeholder,
+    idea: "What would you like to see in the app?",
+    bug: "What happened, and what did you expect instead?"
+  };
+  function updatePrompt() {
+    message.placeholder = prompts[form.elements.category.value];
+  }
+  form.addEventListener("change", updatePrompt);
+  updatePrompt();
   let previous, id;
-  form.hidden = false;
+  document.querySelector(".feedback-panel").hidden = false;
   message.addEventListener("input", () => message.setCustomValidity(""));
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -31,11 +43,12 @@ if (form) {
       return;
     }
     const data = {
-      app: app.value, category: document.querySelector("#category").value,
+      app: app.value, category: form.elements.category.value,
       message: message.value.trim(), email: document.querySelector("#reply").value.trim()
     };
     fields.disabled = true;
     fallback.hidden = true;
+    button.textContent = "Sending…";
     status.textContent = "Sending…";
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
@@ -52,14 +65,16 @@ if (form) {
       });
       if (result.status !== 202 || (await result.json()).accepted !== true) throw new Error();
       form.reset();
+      document.querySelector("h1").textContent = "Thank you";
       form.hidden = true;
-      status.textContent = "Thanks for your feedback. We’ve received your message.";
+      status.textContent = "We’ve received your feedback.";
       status.focus();
     } catch {
       status.textContent = "We couldn’t confirm delivery. Your message is still here.";
       fields.disabled = false;
       button.textContent = "Retry";
       fallback.hidden = false;
+      fallback.scrollIntoView({ block: "nearest" });
     } finally { clearTimeout(timeout); }
   });
   document.querySelector("#copy").addEventListener("click", async () => {

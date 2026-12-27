@@ -37,7 +37,7 @@ h1, p, ul {
   margin: 0;
 }
 
-.home {
+.home, .feedback {
   position: relative;
   isolation: isolate;
 }
@@ -429,9 +429,8 @@ header {
 @media (max-width: 32rem) {
   .home footer nav { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; }
 }
-.page fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .page label { display: block; font-weight: 700; margin-top: 1.25rem; }
-.page :is(input, select, textarea) {
+.page select {
   display: block;
   width: 100%;
   margin-top: .375rem;
@@ -444,12 +443,11 @@ header {
   border-radius: .75rem;
   padding: .65rem .875rem;
 }
-.page textarea { resize: vertical; }
-.page :is(input, select, textarea):focus-visible { outline: 2px solid #aeedff; outline-offset: 3px; }
-.pair, .giving { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.page select:focus-visible { outline: 2px solid #aeedff; outline-offset: 3px; }
+.giving { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .giving { margin: 2rem auto; max-width: 41rem; row-gap: 1rem; }
 .giving a:only-child { grid-column: 1 / -1; justify-self: center; }
-.page .giving a, .page button.primary {
+.page .giving a {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -461,9 +459,213 @@ header {
   color: #042472;
   background: white;
 }
-.page .giving a:hover, .page button.primary:hover { color: #042472; background: #aeedff; }
-.page .giving a:focus-visible, .page button.primary:focus-visible { outline-color: white; }
-.page #status:not(:empty) { margin-top: 1.5rem; font-weight: 700; }
+.page .giving a:hover { color: #042472; background: #aeedff; }
+.page .giving a:focus-visible { outline-color: white; }
 @media (max-width: 36rem) {
-  .pair, .giving { grid-template-columns: minmax(0, 1fr); }
+  .giving { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Private feedback */
+.feedback main {
+  width: min(34rem, 100% - 2rem);
+  margin: auto;
+  padding-block: 1.5rem 2rem;
+}
+
+.feedback h1 {
+  font-size: clamp(2rem, 5vw, 2.875rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  text-align: center;
+}
+
+.feedback .help {
+  margin: .55rem 0 1.5rem;
+  color: #d7e8ff;
+  font-size: .9375rem;
+  text-align: center;
+}
+
+.feedback main a {
+  color: #b7edff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.feedback-panel {
+  padding: clamp(1.125rem, 4vw, 1.75rem);
+  border-radius: 1.5rem;
+  border: 1px solid #b7dcff57;
+  background: linear-gradient(160deg, #082e85ed, #061f60eb);
+  box-shadow: 0 18px 55px #0014404d, inset 0 1px #ffffff12;
+  backdrop-filter: blur(18px);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+.feedback fieldset, .feedback legend {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.feedback label, .feedback legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: .45rem;
+}
+
+.feedback .topics, .feedback fieldset > label:not(:first-child) { margin-top: 1.25rem; }
+.feedback label span, .feedback small { font-weight: 500; color: #bdd3f4; }
+.feedback small { display: block; font-size: .8125rem; margin-top: .45rem; }
+
+.feedback svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.feedback :is(select, textarea, input[type="email"]), .topics label {
+  background: #00134157;
+  border: 1px solid #bacfff69;
+  border-radius: .75rem;
+  color: white;
+}
+
+.feedback :is(select, textarea, input[type="email"]) {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: .75rem .875rem;
+  font: 500 1rem/1.45 Manrope, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+.feedback textarea { resize: vertical; min-height: 6rem; height: clamp(6rem, 13svh, 9.5rem); }
+.feedback ::placeholder { color: #acc4ea; opacity: 1; }
+.feedback :is(select, textarea, input[type="email"]):focus-visible,
+.topics label:has(input:focus-visible) {
+  outline: 2px solid #8ce2ff;
+  outline-offset: 3px;
+}
+
+.app-picker { position: relative; }
+.app-picker img, .app-picker svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.app-picker img { left: .875rem; border-radius: 25%; }
+.app-picker svg { right: .875rem; color: #bbd9ff; }
+.feedback .app-picker select {
+  padding-inline: 3.125rem 2.75rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.topics div { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.topics label, .feedback-actions > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.topics label {
+  position: relative;
+  min-height: 2.875rem;
+  margin: 0;
+  color: #d4e5ff;
+}
+.topics input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.topics label:hover { background: #ffffff14; }
+.topics label:has(:checked) {
+  background: #80d7ff30;
+  border-color: #9de5ff;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px #9de5ff;
+}
+.topics label:has(:checked) svg { color: #99e5ff; }
+.feedback-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+.feedback .feedback-actions a {
+  text-decoration: none;
+  font-size: .8125rem;
+  color: #c9defa;
+  gap: .3rem;
+}
+.feedback-actions a svg { width: 1rem; height: 1rem; }
+.feedback-actions a:hover { text-decoration: underline; }
+.feedback-actions button {
+  padding: .825rem 1.375rem;
+  font: 800 .9375rem/1.45 Manrope, system-ui, sans-serif;
+  color: #062b85;
+  background: white;
+  border: 0;
+  border-radius: 2rem;
+}
+.feedback-actions button:hover { background: #c6f2ff; }
+.feedback-actions button:focus-visible { outline-color: white; }
+.feedback-actions button:disabled { cursor: progress; opacity: .8; }
+@media (forced-colors: active) {
+  .topics label:has(:checked) { border: 3px solid Highlight; }
+  .topics label:has(:focus-visible) { outline-color: Highlight; }
+}
+.feedback form:not([hidden]) + #status:not(:empty) { margin-top: 1rem; }
+.feedback #status { text-align: center; }
+.feedback form:not([hidden]):has(:disabled) + #status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.feedback #fallback { justify-content: center; }
+
+@media (max-height: 54rem) {
+  .feedback main { padding-block: .75rem 1.25rem; }
+  .feedback .help { margin-bottom: 1.125rem; }
+  .feedback h1 { font-size: clamp(2rem, 4.8svh, 2.5rem); }
+  .feedback-panel { padding-block: 1.375rem; }
+  .feedback .topics, .feedback fieldset > label:not(:first-child) { margin-top: .875rem; }
+  .feedback-actions { margin-top: 1.125rem; }
+}
+
+@media (max-width: 30rem) {
+  .feedback main { padding-block: 1rem 1.5rem; }
+  .feedback .help { margin-bottom: 1.125rem; font-size: .875rem; }
+  .feedback h1 { font-size: 2rem; }
+  .topics label { gap: .3rem; font-size: .8125rem; }
+  .topics svg { width: 1rem; height: 1rem; }
+  .feedback-actions { margin-top: 1.125rem; }
+  .feedback-actions button { padding-inline: 1rem; }
+}
+@media (max-width: 23rem) {
+  .topics label { flex-direction: column; padding: .375rem 0; }
+  .feedback-actions { flex-direction: column-reverse; }
+  .feedback-actions button { width: 100%; }
+}
+
+@media (max-height: 45rem) and (max-width: 30rem) {
+  .feedback header { padding-top: .5rem; }
+  .feedback main { padding-block: .5rem 1rem; }
+  .feedback .help { margin: .25rem 0 .875rem; }
+  .feedback-panel { padding-block: 1rem; }
+  .feedback .topics, .feedback fieldset > label:not(:first-child) { margin-top: .75rem; }
+  .feedback textarea { height: 5rem; min-height: 5rem; }
+  .feedback-actions { margin-top: .875rem; }
 }

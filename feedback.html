@@ -9,9 +9,14 @@
   <link rel="canonical" href="https://enum.ee/feedback.html" />
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="assets/css/style.css?v=feedback1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=feedback2" />
 </head>
-<body class="page">
+<body class="feedback">
+  <picture class="landscape" aria-hidden="true">
+    <source media="(max-aspect-ratio: 2/3)" srcset="img/blue-hour-portrait.webp" />
+    <source media="(max-aspect-ratio: 5/4)" srcset="img/blue-hour-square.webp" />
+    <img src="img/blue-hour.webp" alt="" fetchpriority="high" />
+  </picture>
   <header>
     <a class="brand" href="index.html" aria-label="Enum home">
       <img src="img/enum.svg" alt="Enum" width="712" height="168" />
@@ -26,12 +31,15 @@
 
   <main>
     <h1>Send feedback</h1>
-    <p>What could we improve? Your message goes privately to our team. If you need a reply, <a data-help href="support.html">get help</a>.</p>
+    <p class="help">Need help with an app? <a data-help href="support.html">Contact support</a></p>
     <noscript>Email <a href="mailto:support@enum.ee">support@enum.ee</a> or enable JavaScript to send feedback.</noscript>
-    <form id="feedback" hidden>
-      <fieldset>
-        <div class="pair">
-          <label>App
+
+    <div class="feedback-panel" hidden>
+      <form id="feedback">
+        <fieldset>
+          <label for="app">App</label>
+          <div class="app-picker">
+            <img id="app-icon" width="24" height="24" src="img/logo.png" alt="" />
             <select id="app">
               <option value="enum">Enum (general)</option>
               <option value="bassdrive">Bassdrive</option>
@@ -39,32 +47,66 @@
               <option value="toccata">Toccata</option>
               <option value="vela">Vela</option>
             </select>
-          </label>
-          <label>Category
-            <select id="category">
-              <option value="other">General feedback</option>
-              <option value="idea">Idea</option>
-              <option value="bug">Bug</option>
-            </select>
-          </label>
-        </div>
-        <label>Message
-          <textarea id="message" rows="5" required maxlength="4000" aria-describedby="hint"></textarea>
-        </label>
-        <small id="hint">Leave out passwords, personal conversations and recovery phrases.</small>
-        <label>Reply email (optional)
-          <input id="reply" type="email" autocomplete="email" maxlength="254" />
-        </label>
-        <div class="email">
-          <button type="submit" class="primary">Send feedback</button>
-          <a href="privacy.html#feedback">How we use feedback</a>
-        </div>
-      </fieldset>
-    </form>
-    <p role="status" id="status" tabindex="-1"></p>
-    <div class="email" id="fallback" hidden>
-      <button type="button" id="copy">Copy message</button>
-      <a href="mailto:support@enum.ee?subject=Feedback">Email us</a>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <fieldset class="topics">
+            <legend>Category</legend>
+            <div>
+              <label>
+                <input type="radio" name="category" value="other" checked />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/>
+                  <path d="M8 9h8m-8 4h5"/>
+                </svg>
+                General
+              </label>
+              <label>
+                <input type="radio" name="category" value="idea" />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 17c0-4-4-4-4-8a7 7 0 1 1 14 0c0 4-4 4-4 8Zm1 4h4"/>
+                </svg>
+                Idea
+              </label>
+              <label>
+                <input type="radio" name="category" value="bug" />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9h12v6a6 6 0 0 1-12 0Zm2 0V7a4 4 0 0 1 8 0v2M8 2l2 2m4 0 2-2M3 7l3 3m12 0 3-3M2 14h4m12 0h4M3 21l4-4m10 0 4 4m-9-8v8"/>
+                </svg>
+                Bug
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" required maxlength="4000" aria-describedby="hint"
+            placeholder="What’s on your mind?"></textarea>
+          <small id="hint">Leave out passwords and other sensitive details.</small>
+
+          <label for="reply">Email <span>(optional)</span></label>
+          <input id="reply" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" />
+
+          <div class="feedback-actions">
+            <a href="privacy.html#feedback" aria-label="Private to Enum — how we use feedback">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+              </svg>
+              Private to Enum
+            </a>
+            <button type="submit">
+              <span>Send feedback</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21 3-7 18-3-8-8-3 18-7Zm0 0L11 13"/>
+              </svg>
+            </button>
+          </div>
+        </fieldset>
+      </form>
+      <p role="status" id="status" tabindex="-1"></p>
+      <div class="email" id="fallback" hidden>
+        <button type="button" id="copy">Copy message</button>
+        <a href="mailto:support@enum.ee?subject=Feedback">Email us</a>
+      </div>
     </div>
   </main>
 
@@ -74,6 +116,6 @@
   </footer>
 
   <script src="assets/js/main.js?v=2" defer></script>
-  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/contact.js?v=2" defer></script>
 </body>
 </html>
