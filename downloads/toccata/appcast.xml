@@ -6,14 +6,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <sparkle:bundleIdentifier>ee.enum.toccata</sparkle:bundleIdentifier>
         <item>
             <title>0.1.1</title>
-            <pubDate>Sat, 26 Dec 2026 13:47:37 +0200</pubDate>
-            <sparkle:version>10</sparkle:version>
+            <pubDate>Mon, 28 Dec 2026 09:56:19 +0200</pubDate>
+            <sparkle:version>14</sparkle:version>
             <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://enum.ee/downloads/toccata/Toccata-0.1.1-macOS.dmg" length="20575232" type="application/octet-stream" sparkle:edSignature="0kg280p6FBzQ4LBCUnNW/Zm4cDqx4wjws4f43OTlzLCG42Kqc0S/A01kO99Q8PFfE++JVAbe47Q90pLt6CNzAA=="></enclosure>
+            <enclosure url="https://enum.ee/downloads/toccata/Toccata-0.1.1-14-macOS.dmg" length="20343484" type="application/octet-stream" sparkle:edSignature="mOskEc/m6/VqhCNMA4N8DPo2gDDmRy4/6WRJmXddG1tDEhv9C7DmjvGNu3Frl5lSttFZGsuTKpvs853p+fvHCQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: VyZnyWeH2WOrbTZsuS++tzyu4uAE4b5o6bZwBsq/3uul9UcHT/QCqqmv8rETMHGQgjkyKG6fvgzMySdMvqjcAw==
-length: 1096
+edSignature: dBVWS0VAJTv/2wQsbgSLNm4zMAmpS182ZDedjMd/n1D6YoAyZgHv+6J9gYnduls65uxYdEdORIyvN/ma6uE4AA==
+length: 1099
 -->
