@@ -427,7 +427,7 @@ header {
   .home footer { flex-direction: column-reverse; gap: .5rem; }
 }
 @media (max-width: 32rem) {
-  .home footer nav { display: grid; grid-template-columns: repeat(3, auto); justify-items: center; }
+  .home footer nav { max-width: 18em; column-gap: 1.35em; }
 }
 .giving { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .giving { margin: 2rem auto; max-width: 41rem; row-gap: 1rem; }
