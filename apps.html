@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/css/style.css?v=feedback1" />
-  <link rel="stylesheet" href="assets/css/apps.css?v=c404c36bfc" />
+  <link rel="stylesheet" href="assets/css/apps.css?v=a1085384e4" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://enum.ee/apps.html" />
@@ -30,14 +30,14 @@
     <nav aria-label="Company">
       <a href="apps.html" aria-current="page">Apps</a>
       <a href="about.html">About</a>
-      <a href="support.html">Support</a>
+      <a href="feedback.html">Feedback</a>
       <a href="privacy.html">Privacy</a>
     </nav>
   </header>
 
   <main>
     <h1>Apps</h1>
-    <p class="availability">All four iOS apps are in private beta. <a href="support.html">Get in touch</a></p>
+    <p class="availability">iOS apps are in private beta. <a href="feedback.html">Get in touch</a></p>
 
     <div class="app-list">
       <article id="toccata">
@@ -48,8 +48,6 @@
           <p>Stream music from Jellyfin, follow synced lyrics and download albums for offline listening.</p>
           <p class="app-links">
             <a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg" aria-label="Download for macOS — Toccata">Download for macOS</a>
-          </p>
-          <p class="app-links">
             <a href="feedback.html?app=toccata" aria-label="Send feedback about Toccata">Send feedback</a>
           </p>
         </div>
@@ -83,8 +81,6 @@
             <a href="https://github.com/EnumOU/bassdrive-app/releases/latest/download/Bassdrive-Radio-macOS.dmg" aria-label="Download for macOS — Bassdrive">Download for macOS</a>
             <a href="https://github.com/EnumOU/bassdrive-app/releases/latest" aria-label="Other downloads for Bassdrive on Android, Windows and Linux">Other downloads</a>
             <a href="https://radio.enum.ee/" aria-label="Bassdrive web player">Web player</a>
-          </p>
-          <p class="app-links">
             <a href="feedback.html?app=bassdrive" aria-label="Send feedback about Bassdrive">Send feedback</a>
           </p>
         </div>
@@ -108,12 +104,11 @@
         </a>
       </article>
     </div>
-    <details class="checksums">
-      <summary>Download checksums</summary>
+    <div id="checksums" popover aria-labelledby="checksum-title">
+      <h2 id="checksum-title">Download checksums</h2>
       <div><a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg.sha256" aria-label="Toccata SHA-256 checksum">SHA-256 checksum</a> for Toccata 0.1.1 (build 14)</div>
       <div><a href="https://github.com/EnumOU/bassdrive-app/releases/latest/download/SHA256SUMS.txt" aria-label="Bassdrive SHA-256 checksums">SHA-256 checksums</a> for Bassdrive</div>
-    </details>
-    <div class="giving"><a href="contribute.html">Support our work</a></div>
+    </div>
   </main>
 
   <dialog aria-label="App screenshot">
@@ -122,10 +117,14 @@
 
   <footer>
     <span>&copy; <span data-current-year>2026</span> Enum OÜ</span>
+    <div class="app-extras">
+      <button type="button" popovertarget="checksums">Download checksums</button>
+      <a href="contribute.html">Support our work</a>
+    </div>
     <span>Reg. 14327242</span>
   </footer>
 
   <script src="assets/js/main.js?v=2" defer></script>
-  <script src="assets/js/apps.js" defer></script>
+  <script src="assets/js/apps.js?v=aadeba810e" defer></script>
 </body>
 </html>

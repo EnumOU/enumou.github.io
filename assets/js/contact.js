@@ -1,24 +1,15 @@
 const selected = new URLSearchParams(location.search).get("app");
-const contact = document.querySelector("#contact a");
-if (contact) {
-  const name = ["Bassdrive", "Boop", "Toccata", "Vela"].find(app => app.toLowerCase() === selected);
-  if (name) {
-    contact.href = "mailto:support@enum.ee?subject=" + encodeURIComponent(name + " — Support");
-    document.querySelector("[data-feedback]").search = "?app=" + selected;
-  }
-}
 
 const form = document.querySelector("#feedback");
 if (form) {
   const app = document.querySelector("#app");
   if ([...app.options].some(option => option.value === selected)) app.value = selected;
-  function updateLinks() {
+  function updateIcon() {
     const icon = document.querySelector("#app-icon");
     icon.src = app.value === "enum" ? "img/logo.png" : `img/apps/${app.value}.webp`;
-    document.querySelector("[data-help]").search = "?app=" + app.value;
   }
-  updateLinks();
-  app.addEventListener("change", updateLinks);
+  updateIcon();
+  app.addEventListener("change", updateIcon);
 
   const status = document.querySelector("#status");
   const fallback = document.querySelector("#fallback");
