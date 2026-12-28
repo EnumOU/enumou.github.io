@@ -65,33 +65,17 @@
   line-height: 1.8;
 }
 
-.app-links button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #aeedff;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.checksums {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: .875rem;
+}
+
+.checksums summary {
+  width: fit-content;
+  margin: 0 auto .5rem;
   cursor: pointer;
-}
-
-.app-links button:hover {
-  color: white;
-}
-
-#toccata-install {
-  width: min(28rem, 100% - 2rem);
-  padding: 1.5rem;
-  color: #e2efff;
-  background: #06256e;
-  border: 1px solid #ffffff36;
-  border-radius: 1.5rem;
-}
-
-#toccata-install h2 {
-  margin: 0 2.5rem 1rem 0;
-  font-size: 1.5rem;
 }
 
 .app-icon {
@@ -168,8 +152,7 @@ dialog {
   cursor: zoom-out;
 }
 
-dialog::backdrop,
-#toccata-install::backdrop {
+dialog::backdrop {
   background: #000c30db;
   cursor: zoom-out;
 }
@@ -179,8 +162,7 @@ dialog img {
   height: auto;
 }
 
-dialog button,
-#toccata-install button {
+dialog button {
   position: fixed;
   top: 1rem;
   right: 1rem;
@@ -192,12 +174,6 @@ dialog button,
   background: #031855;
   font: 1.75rem/1 Manrope, sans-serif;
   cursor: pointer;
-}
-
-#toccata-install button {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
 }
 
 /* On a phone in landscape the enlarged screen needs room to scroll. */

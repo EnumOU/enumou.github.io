@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/css/style.css?v=feedback1" />
-  <link rel="stylesheet" href="assets/css/apps.css?v=dd95ac05ee" />
+  <link rel="stylesheet" href="assets/css/apps.css?v=c404c36bfc" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://enum.ee/apps.html" />
@@ -44,11 +44,10 @@
         <div>
           <img class="app-icon" src="img/apps/toccata.webp" alt="" width="320" height="320" />
           <h2>Toccata</h2>
-          <p class="platforms">iPhone, iPad, Mac and CarPlay</p>
+          <p class="platforms">iPhone, iPad, macOS 26+ and CarPlay</p>
           <p>Stream music from Jellyfin, follow synced lyrics and download albums for offline listening.</p>
           <p class="app-links">
-            <a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg">Download for macOS 26+</a>
-            <button type="button" popovertarget="toccata-install">Install help</button>
+            <a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg" aria-label="Download for macOS — Toccata">Download for macOS</a>
           </p>
           <p class="app-links">
             <a href="feedback.html?app=toccata" aria-label="Send feedback about Toccata">Send feedback</a>
@@ -78,11 +77,12 @@
         <div>
           <img class="app-icon" src="img/apps/bassdrive.webp" alt="" width="320" height="320" />
           <h2>Bassdrive</h2>
-          <p class="platforms">iPhone, iPad, CarPlay, Android, Mac, Windows, Linux and web</p>
+          <p class="platforms">iPhone, iPad, CarPlay, Android, macOS 12+, Windows, Linux and web</p>
           <p>Listen to drum and bass live or catch up on past shows in the Bassdrive archive.</p>
           <p class="app-links">
-            <a href="https://radio.maido.io/" aria-label="Bassdrive web player">Web player</a>
-            <a href="https://github.com/v3rm0n/bassdrive-app/releases/latest" aria-label="Bassdrive downloads for Android, Mac, Windows and Linux">Downloads</a>
+            <a href="https://github.com/EnumOU/bassdrive-app/releases/latest/download/Bassdrive-Radio-macOS.dmg" aria-label="Download for macOS — Bassdrive">Download for macOS</a>
+            <a href="https://github.com/EnumOU/bassdrive-app/releases/latest" aria-label="Other downloads for Bassdrive on Android, Windows and Linux">Other downloads</a>
+            <a href="https://radio.enum.ee/" aria-label="Bassdrive web player">Web player</a>
           </p>
           <p class="app-links">
             <a href="feedback.html?app=bassdrive" aria-label="Send feedback about Bassdrive">Send feedback</a>
@@ -108,13 +108,12 @@
         </a>
       </article>
     </div>
+    <details class="checksums">
+      <summary>Download checksums</summary>
+      <div><a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg.sha256" aria-label="Toccata SHA-256 checksum">SHA-256 checksum</a> for Toccata 0.1.1 (build 14)</div>
+      <div><a href="https://github.com/EnumOU/bassdrive-app/releases/latest/download/SHA256SUMS.txt" aria-label="Bassdrive SHA-256 checksums">SHA-256 checksums</a> for Bassdrive</div>
+    </details>
     <div class="giving"><a href="contribute.html">Support our work</a></div>
-    <section id="toccata-install" popover aria-labelledby="install-title">
-      <h2 id="install-title">Install Toccata on Mac</h2>
-      <p>Requires macOS 26 or later. Open the disk image and drag Toccata to Applications.</p>
-      <p><a href="downloads/toccata/Toccata-0.1.1-14-macOS.dmg.sha256">SHA-256 checksum</a> for Toccata 0.1.1 (build 14)</p>
-      <button type="button" popovertarget="toccata-install" popovertargetaction="hide" aria-label="Close installation help">&times;</button>
-    </section>
   </main>
 
   <dialog aria-label="App screenshot">
